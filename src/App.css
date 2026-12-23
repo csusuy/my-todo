@@ -1,0 +1,511 @@
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* 전체 레이아웃 */
+
+.app-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 30px 28px;
+}
+
+/* 상단 헤더 */
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 22px 5%;
+  background: #ffffff;
+  border-bottom: 1px solid #eeeaf7;
+  box-shadow: 0 2px 12px rgba(80, 55, 130, 0.04);
+}
+
+header h1 {
+  margin: 0;
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  color: #8056d9;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 28px;
+}
+
+nav a {
+  color: #777187;
+  font-size: 14px;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+nav a:hover {
+  color: #8056d9;
+}
+
+/* 메인 영역 */
+
+main {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 42px 28px;
+}
+
+h1 {
+  color: #29243b;
+  letter-spacing: -1px;
+}
+
+h2, h3 {
+  color: #39314d;
+}
+
+/* 할 일 페이지 */
+
+.todo-page {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.todo-page > p {
+  color: #928ba2;
+  margin-bottom: 30px;
+}
+
+/* 등록 폼 */
+
+.todo-form-section {
+  background: #ffffff;
+  padding: 28px;
+  border-radius: 20px;
+  margin-bottom: 35px;
+  border: 1px solid #eee9f8;
+  box-shadow: 0 5px 20px rgba(80, 55, 130, 0.05);
+}
+
+.todo-form-section input,
+.todo-form-section textarea,
+input,
+textarea {
+  max-width: 100%;
+  border: 1px solid #e6e0f0;
+  border-radius: 11px;
+  padding: 13px 15px;
+  background: #ffffff;
+  color: #39314d;
+  outline: none;
+  transition: 0.2s;
+}
+
+input:focus,
+textarea:focus {
+  border-color: #a78bfa;
+  box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.14);
+}
+
+.todo-form-section input,
+.todo-form-section textarea {
+  width: 100%;
+  margin-bottom: 14px;
+}
+
+.todo-form-section textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+/* 버튼 */
+
+button {
+  border: none;
+  border-radius: 10px;
+  padding: 11px 18px;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(0.97);
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.todo-form-section button {
+  background: #8056d9;
+  color: white;
+}
+
+/* 할 일 목록 */
+
+.todo-list {
+  display: grid;
+  gap: 16px;
+}
+
+.todo-card {
+  background: #ffffff;
+  padding: 24px;
+  border-radius: 18px;
+  border: 1px solid #eee9f8;
+  box-shadow: 0 4px 16px rgba(80, 55, 130, 0.04);
+  transition: 0.2s;
+}
+
+.todo-card:hover {
+  border-color: #d8c8fa;
+  box-shadow: 0 8px 22px rgba(80, 55, 130, 0.08);
+}
+
+.todo-card h3 {
+  margin-bottom: 10px;
+}
+
+.todo-card h3 a {
+  color: #6342ad;
+  text-decoration: none;
+}
+
+.todo-card p {
+  color: #898397;
+  line-height: 1.7;
+}
+
+.todo-card button {
+  margin-right: 8px;
+  margin-top: 8px;
+}
+
+.todo-card button:first-of-type {
+  background: #eee8ff;
+  color: #7049bd;
+}
+
+.todo-card button:last-of-type {
+  background: #fff0f2;
+  color: #db647b;
+}
+
+/* 로딩 */
+
+.loading {
+  padding: 40px;
+  text-align: center;
+  color: #8056d9;
+}
+
+/* 에러 */
+
+.error-state {
+  padding: 22px;
+  background: #fff0f2;
+  color: #cb4964;
+  border-radius: 14px;
+  text-align: center;
+}
+
+/* 빈 목록 */
+
+.empty-state {
+  padding: 55px 20px;
+  background: #ffffff;
+  border: 1px dashed #d8c8fa;
+  border-radius: 18px;
+  text-align: center;
+  color: #928ba2;
+}
+
+/* 모바일 */
+
+@media (max-width: 600px) {
+  header {
+    padding: 18px 20px;
+  }
+
+  header h1 {
+    font-size: 22px;
+  }
+
+  nav {
+    gap: 15px;
+  }
+
+  nav a {
+    font-size: 13px;
+  }
+
+  main {
+    padding: 28px 18px;
+  }
+
+  .todo-form-section,
+  .todo-card {
+    padding: 20px;
+  }
+}
+
+
+/* =========================
+   MY TODO Dashboard
+========================= */
+
+.dashboard {
+  max-width: 1050px;
+  margin: 0 auto;
+}
+
+.dashboard-welcome {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 38px;
+  margin-bottom: 28px;
+  background: linear-gradient(135deg, #eee7ff, #faf7ff);
+  border: 1px solid #e8defb;
+  border-radius: 24px;
+}
+
+.dashboard-label {
+  display: inline-block;
+  margin-bottom: 15px;
+  color: #9069d5;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.dashboard-welcome h1 {
+  font-size: 27px;
+  margin-bottom: 12px;
+}
+
+.dashboard-welcome p {
+  color: #837a98;
+  margin-bottom: 0;
+}
+
+.dashboard-add-button {
+  flex-shrink: 0;
+  padding: 14px 20px;
+  color: white;
+  background: #8056d9;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.dashboard-add-button:hover {
+  background: #6941bf;
+}
+
+.dashboard-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.stat-card {
+  padding: 25px;
+  background: white;
+  border: 1px solid #eee9f8;
+  border-radius: 18px;
+  box-shadow: 0 4px 15px rgba(80, 55, 130, 0.04);
+}
+
+.stat-card span,
+.stat-card small {
+  display: block;
+  color: #91899f;
+}
+
+.stat-card strong {
+  display: block;
+  margin: 13px 0 8px;
+  color: #7650c6;
+  font-size: 34px;
+}
+
+.stat-card small {
+  font-size: 12px;
+}
+
+.dashboard-progress {
+  padding: 28px;
+  margin-bottom: 24px;
+  background: white;
+  border: 1px solid #eee9f8;
+  border-radius: 18px;
+}
+
+.progress-heading,
+.recent-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.progress-heading h2,
+.recent-heading h2 {
+  margin-bottom: 8px;
+  font-size: 19px;
+}
+
+.progress-heading p,
+.recent-heading p {
+  color: #91899f;
+  font-size: 13px;
+  margin-bottom: 0;
+}
+
+.progress-heading > strong {
+  color: #8056d9;
+  font-size: 28px;
+}
+
+.progress-track {
+  height: 12px;
+  margin-top: 23px;
+  overflow: hidden;
+  background: #f0ebf9;
+  border-radius: 20px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #a78bfa, #8056d9);
+  border-radius: 20px;
+  transition: width 0.4s ease;
+}
+
+.dashboard-recent {
+  padding: 28px;
+  background: white;
+  border: 1px solid #eee9f8;
+  border-radius: 18px;
+}
+
+.recent-heading {
+  margin-bottom: 22px;
+}
+
+.recent-heading > a {
+  color: #8056d9;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.recent-list {
+  display: grid;
+  gap: 12px;
+}
+
+.recent-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 17px;
+  background: #faf9fd;
+  border-radius: 13px;
+  transition: 0.2s;
+}
+
+.recent-item:hover {
+  background: #f1ebff;
+}
+
+.recent-status {
+  color: #a78bfa;
+  font-size: 21px;
+}
+
+.recent-status.completed {
+  color: #8056d9;
+}
+
+.recent-info {
+  flex: 1;
+}
+
+.recent-info strong,
+.recent-info small {
+  display: block;
+}
+
+.recent-info strong {
+  color: #39314d;
+  margin-bottom: 5px;
+}
+
+.recent-info small {
+  color: #91899f;
+  font-size: 12px;
+}
+
+.recent-arrow {
+  color: #a78bfa;
+}
+
+.dashboard-empty {
+  padding: 35px 15px;
+  text-align: center;
+  background: #faf9fd;
+  border-radius: 15px;
+}
+
+.dashboard-empty > span {
+  font-size: 35px;
+}
+
+.dashboard-empty h3 {
+  margin: 15px 0 8px;
+}
+
+.dashboard-empty p {
+  color: #91899f;
+}
+
+.dashboard-empty a {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 11px 17px;
+  color: white;
+  background: #8056d9;
+  border-radius: 10px;
+}
+
+@media (max-width: 650px) {
+  .dashboard-welcome {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 25px;
+  }
+
+  .dashboard-welcome h1 {
+    font-size: 22px;
+  }
+
+  .dashboard-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .stat-card {
+    padding: 20px;
+  }
+}
