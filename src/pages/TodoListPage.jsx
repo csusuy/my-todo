@@ -1,6 +1,5 @@
-
 import { Link } from 'react-router-dom'
-import { useTodoContext } from '../hooks/TodoContext'
+import { useTodoContext } from '../hooks/useTodoContext'
 import TodoCard from '../components/TodoCard'
 import EmptyState from '../components/EmptyState'
 import Loading from '../components/Loading'
@@ -44,7 +43,7 @@ function TodoListPage() {
   }
 
   return (
-    <div>
+    <div className="todo-page">
       <h1>할 일 목록</h1>
 
       <Link to="/todos/new">
@@ -56,14 +55,16 @@ function TodoListPage() {
       {todos.length === 0 ? (
         <EmptyState />
       ) : (
-        todos.map((todo) => (
-          <TodoCard
-            key={todo.id}
-            todo={todo}
-            onToggle={handleToggle}
-            onDelete={handleDelete}
-          />
-        ))
+        <div className="todo-list">
+          {todos.map((todo) => (
+            <TodoCard
+              key={todo.id}
+              todo={todo}
+              onToggle={handleToggle}
+              onDelete={handleDelete}
+            />
+          ))}
+        </div>
       )}
     </div>
   )

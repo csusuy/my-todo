@@ -1,7 +1,6 @@
-
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { useTodoContext } from '../hooks/TodoContext'
+import { useTodoContext } from '../hooks/useTodoContext'
 import TodoForm from '../components/TodoForm'
 
 function TodoNew() {
@@ -47,8 +46,6 @@ function TodoNew() {
         disabled={saving}
       />
 
-      <br />
-      
       <br />
 
       <Link to="/todos">취소</Link>

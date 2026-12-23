@@ -1,28 +1,15 @@
-
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { useTodoContext } from '../hooks/TodoContext'
+import { useTodoContext } from '../hooks/useTodoContext'
 
-function TodoEdit() {
-  const { id } = useParams()
-  const { todos, loading, error, updateTodo } = useTodoContext()
+// 수정 폼 컴포넌트
+function TodoEditForm({ todo, id, updateTodo }) {
   const navigate = useNavigate()
 
-  const todo = todos.find((item) => String(item.id) === id)
-
-  const [title, setTitle] = useState('')
-  const [content, setContent] = useState('')
+  const [title, setTitle] = useState(todo.title || '')
+  const [content, setContent] = useState(todo.content || '')
   const [saving, setSaving] = useState(false)
 
-  // 기존 할 일 데이터를 입력창에 표시
-  useEffect(() => {
-    if (todo) {
-      setTitle(todo.title || '')
-      setContent(todo.content || '')
-    }
-  }, [todo])
-
-  // 할 일 수정
   async function handleUpdate(e) {
     e.preventDefault()
 
@@ -47,26 +34,6 @@ function TodoEdit() {
     } finally {
       setSaving(false)
     }
-  }
-
-  // 데이터 로딩 중
-  if (loading) {
-    return <p>데이터를 불러오는 중입니다...</p>
-  }
-
-  // 데이터 조회 오류
-  if (error) {
-    return <p>오류가 발생했습니다: {error}</p>
-  }
-
-  // 해당 할 일이 없는 경우
-  if (!todo) {
-    return (
-      <div>
-        <h1>할 일을 찾을 수 없습니다.</h1>
-        <Link to="/todos">목록으로 돌아가기</Link>
-      </div>
-    )
   }
 
   return (
@@ -100,6 +67,48 @@ function TodoEdit() {
 
       <Link to={`/todos/${id}`}>취소</Link>
     </div>
+  )
+}
+
+// 수정 페이지
+function TodoEdit() {
+  const { id } = useParams()
+
+  const {
+    todos,
+    loading,
+    error,
+    updateTodo,
+  } = useTodoContext()
+
+  const todo = todos.find(
+    (item) => String(item.id) === id
+  )
+
+  if (loading) {
+    return <p>데이터를 불러오는 중입니다...</p>
+  }
+
+  if (error) {
+    return <p>오류가 발생했습니다: {error}</p>
+  }
+
+  if (!todo) {
+    return (
+      <div>
+        <h1>할 일을 찾을 수 없습니다.</h1>
+        <Link to="/todos">목록으로 돌아가기</Link>
+      </div>
+    )
+  }
+
+  return (
+    <TodoEditForm
+      key={todo.id}
+      todo={todo}
+      id={id}
+      updateTodo={updateTodo}
+    />
   )
 }
 

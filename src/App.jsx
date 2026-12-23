@@ -1,10 +1,8 @@
-
 import { Routes, Route } from 'react-router-dom'
 import './App.css'
-import './lib/testSupabase'
 
 import Header from './components/Header'
-import { TodoProvider } from './hooks/TodoContext'
+import TodoProvider from './hooks/TodoProvider'
 
 import Home from './pages/Home'
 import Login from './pages/Login'
@@ -13,7 +11,6 @@ import TodoNew from './pages/TodoNew'
 import TodoDetail from './pages/TodoDetail'
 import TodoEdit from './pages/TodoEdit'
 import NotFound from './pages/NotFound'
-
 
 function App() {
   return (

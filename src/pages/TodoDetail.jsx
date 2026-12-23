@@ -1,13 +1,14 @@
-
 import { Link, useParams, useNavigate } from 'react-router-dom'
-import { useTodoContext } from '../hooks/TodoContext'
+import { useTodoContext } from '../hooks/useTodoContext'
 
 function TodoDetail() {
   const { id } = useParams()
   const { todos, loading, error, deleteTodo } = useTodoContext()
   const navigate = useNavigate()
 
-  const todo = todos.find((item) => item.id === Number(id))
+  const todo = todos.find(
+    (item) => String(item.id) === id
+  )
 
   async function handleDelete() {
     const confirmDelete = window.confirm('정말 삭제하시겠습니까?')

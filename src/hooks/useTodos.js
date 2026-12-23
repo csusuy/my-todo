@@ -1,4 +1,3 @@
-
 import { useState, useEffect, useCallback } from 'react'
 import { supabase } from '../lib/supabase'
 
@@ -23,13 +22,38 @@ function useTodos() {
       return
     }
 
-    setTodos(data)
+    setTodos(data || [])
     setLoading(false)
   }, [])
 
+  // 최초 데이터 불러오기
   useEffect(() => {
-    fetchTodos()
-  }, [fetchTodos])
+    let isMounted = true
+
+    async function loadTodos() {
+      const { data, error } = await supabase
+        .from('todos')
+        .select('*')
+        .order('created_at', { ascending: false })
+
+      if (!isMounted) return
+
+      if (error) {
+        setError(error.message)
+        setLoading(false)
+        return
+      }
+
+      setTodos(data || [])
+      setLoading(false)
+    }
+
+    loadTodos()
+
+    return () => {
+      isMounted = false
+    }
+  }, [])
 
   // 할 일 등록
   async function addTodo(title, content) {
@@ -74,7 +98,9 @@ function useTodos() {
 
     const { data, error } = await supabase
       .from('todos')
-      .update({ completed: !todo.completed })
+      .update({
+        completed: !todo.completed,
+      })
       .eq('id', id)
       .select()
       .single()
