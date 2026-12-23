@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useTodoContext } from '../hooks/useTodoContext'
+import Loading from '../components/Loading'
+import ErrorState from '../components/ErrorState'
 
 // 수정 폼 컴포넌트
 function TodoEditForm({ todo, id, updateTodo }) {
@@ -86,11 +88,11 @@ function TodoEdit() {
   )
 
   if (loading) {
-    return <p>데이터를 불러오는 중입니다...</p>
+    return <Loading />
   }
 
   if (error) {
-    return <p>오류가 발생했습니다: {error}</p>
+    return <ErrorState message={error} />
   }
 
   if (!todo) {

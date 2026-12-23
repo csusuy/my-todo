@@ -1,6 +1,7 @@
-
 import { Link } from 'react-router-dom'
 import { useTodoContext } from '../hooks/useTodoContext'
+import Loading from '../components/Loading'
+import ErrorState from '../components/ErrorState'
 
 function Home() {
   const { todos, loading, error } = useTodoContext()
@@ -40,10 +41,11 @@ function Home() {
         </Link>
       </section>
 
+      {/* 공통 로딩 및 오류 처리 */}
       {loading ? (
-        <p className="loading">데이터를 불러오는 중입니다...</p>
+        <Loading />
       ) : error ? (
-        <p className="error-state">오류가 발생했습니다: {error}</p>
+        <ErrorState message={error} />
       ) : (
         <>
           {/* 통계 영역 */}
